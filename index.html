@@ -28,6 +28,10 @@
   <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Preconnect server skrip & ikon (percepat koneksi di jaringan seluler) -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://www.gstatic.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome 6 -->
@@ -66,10 +70,10 @@
     };
   </script>
 
-  <!-- Firebase SDK Compat v10 -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <!-- Firebase SDK Compat v10 (defer: tidak menahan tampilan katalog; urutan tetap, selesai sebelum aplikasi dijalankan di DOMContentLoaded) -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <style>
     /* Custom scrollbar & subtle utility styles */
@@ -100,6 +104,17 @@
     }
     .animate-fade-up {
       animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+    /* Kotak preview detail sepatu: tinggi pas layar (HP & komputer), isi di dalamnya yang digulir */
+    .detail-card {
+      max-height: calc(100vh - 1.5rem);
+      max-height: calc(100dvh - 1.5rem);
+    }
+    @media (min-width: 640px) {
+      .detail-card {
+        max-height: calc(100vh - 3rem);
+        max-height: calc(100dvh - 3rem);
+      }
     }
       .hero-grad { background: #e7e7e3; }
     @media (min-width: 1024px) { .hero-grad { background: linear-gradient(180deg, #b1b1ac 0%, #bdbcb8 20%, #c2c1bd 40%, #c6c6c1 60%, #cbcbc6 80%, #dfdfdc 100%); } }
@@ -763,8 +778,24 @@
   </div>
 
   <!-- ==================== MODAL 2: PRODUCT DETAIL MODAL ==================== -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-charcoal-950/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
-    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-charcoal-950/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Preview sepatu">
+    <div class="detail-card bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up flex flex-col">
+      <!-- Bar atas: selalu terlihat, tombol Tutup tidak ikut tergulir -->
+      <div class="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-2.5 bg-white border-b border-slate-200">
+        <span class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider">Preview Sepatu</span>
+        <button
+          type="button"
+          onclick="closeDetailModal()"
+          class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-amber-400 text-xs sm:text-sm font-bold shadow-sm transition-colors active:scale-95"
+          aria-label="Tutup preview"
+        >
+          <i class="fa-solid fa-xmark"></i>
+          <span>Tutup</span>
+        </button>
+      </div>
+
+      <!-- Isi preview: bagian ini yang digulir -->
+      <div id="detail-scroll" class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
       <div class="relative bg-white p-4 sm:p-6 flex flex-col items-center justify-center border-b border-slate-200 gap-3">
         <!-- Photo Counter Pill (Visible when > 1 photo) -->
         <span
@@ -773,14 +804,6 @@
         >
           1 / 1
         </span>
-
-        <button
-          type="button"
-          onclick="closeDetailModal()"
-          class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-white/90 hover:bg-white text-slate-700 shadow-sm flex items-center justify-center transition-colors z-10"
-        >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
 
         <!-- Image / SVG Preview Container with Prev/Next Navigation -->
         <div class="relative w-full max-w-sm sm:max-w-none flex items-center justify-center">
@@ -881,6 +904,7 @@
             <span>Tambah ke Keranjang</span>
           </button>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -2542,6 +2566,8 @@
 
       document.getElementById('detail-modal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
+      const detailScroll = document.getElementById('detail-scroll');
+      if (detailScroll) detailScroll.scrollTop = 0;
     }
 
     function renderDetailGallery() {
@@ -2573,6 +2599,7 @@
         <img
           src="${activeUrl}"
           alt="${product.name} - Foto ${state.selectedDetailImageIndex + 1}"
+          decoding="async"
           class="w-full h-full object-contain object-center transition-all duration-200"
           style="${imageAdjustStyle(Array.isArray(product.imageAdjust) ? product.imageAdjust[state.selectedDetailImageIndex] : null)}"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -2599,7 +2626,7 @@
               class="w-14 h-12 rounded-lg bg-white border-2 ${borderClass} overflow-hidden p-1 shrink-0 transition-all"
               title="Lihat foto ${idx + 1}"
             >
-              <img src="${url}" alt="Thumb ${idx + 1}" class="w-full h-full object-contain" />
+              <img src="${url}" alt="Thumb ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-contain" />
             </button>
           `;
         }).join('');
@@ -2680,6 +2707,29 @@
         document.body.classList.remove('overflow-hidden');
       }
     }
+
+    // Tutup preview: ketuk area gelap di luar kotak, atau tekan Esc di keyboard
+    (function setupDetailModalDismiss() {
+      const modal = document.getElementById('detail-modal');
+      if (!modal) return;
+      let pressStartedOnBackdrop = false;
+      modal.addEventListener('pointerdown', (e) => {
+        pressStartedOnBackdrop = (e.target === modal);
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal && pressStartedOnBackdrop) closeDetailModal();
+        pressStartedOnBackdrop = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const terms = document.getElementById('terms-modal');
+        if (terms && !terms.classList.contains('hidden')) {
+          closeTermsModal();
+          return;
+        }
+        if (!modal.classList.contains('hidden')) closeDetailModal();
+      });
+    })();
 
     // 9. SHOPPING CART & WHATSAPP CHECKOUT
     function toggleCartDrawer(open) {
@@ -2797,7 +2847,7 @@
 
         const prod = state.products.find(p => p.id === item.productId) || item;
         const thumbHtml = item.image
-          ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-contain" />`
+          ? `<img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" class="w-full h-full object-contain" />`
           : generateShoeSVG(prod);
 
         return `
@@ -3216,7 +3266,7 @@
         return `
           <div class="relative group rounded-xl bg-white border-2 ${isCover ? 'border-amber-500' : 'border-slate-200'} ${isAdjusting ? 'ring-2 ring-charcoal-900' : ''} p-1.5 shadow-2xs flex flex-col gap-1">
             <div onclick="selectFormAdjust(${idx})" title="Klik untuk atur posisi foto ini" class="aspect-square rounded-lg bg-slate-50 overflow-hidden flex items-center justify-center cursor-pointer">
-              <img src="${url}" alt="Foto ${idx + 1}" class="w-full h-full object-contain" />
+              <img src="${url}" alt="Foto ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-contain" />
             </div>
             <div class="flex items-center justify-between gap-1">
               ${isCover
