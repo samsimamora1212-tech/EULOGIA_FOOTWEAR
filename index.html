@@ -1532,42 +1532,42 @@
   <script>
     // 1. MASTER DATA 36 PRODUK EULOGIA FOOTWEAR (NMR-001 s/d NMR-036)
     const INITIAL_PRODUCTS = [
-      { id: "NMR-001", sku: "NMR-001", name: "ABU SPORT", color: "WHITE - GREY", category: "PRIA", stock: 7, price: 0, status: "TERSEDIA", image: "", description: "Sepatu ABU SPORT varian warna WHITE - GREY (Pria). Ringan, breathable, dan nyaman untuk aktivitas olahraga maupun harian." },
-      { id: "NMR-002", sku: "NMR-002", name: "ALEXANDERS MC QUEEN", color: "WHITE", category: "WANITA", stock: 9, price: 0, status: "TERSEDIA", image: "", description: "Sepatu ALEXANDERS MC QUEEN varian warna WHITE (Wanita). Siluet platform modern elegan yang mudah dipadukan dengan berbagai outfit." },
-      { id: "NMR-003", sku: "NMR-003", name: "AUTUM INS KOREAN", color: "ORANGE - GREEN", category: "WANITA", stock: 10, price: 0, status: "TERSEDIA", image: "", description: "Sepatu AUTUM INS KOREAN varian warna ORANGE - GREEN (Wanita). Desain Korean street style kekinian dengan kombinasi warna cerah." },
-      { id: "NMR-004", sku: "NMR-004", name: "BEEYOO", color: "WHITE", category: "WANITA", stock: 10, price: 0, status: "TERSEDIA", image: "", description: "Sepatu BEEYOO varian warna WHITE (Wanita). Sneakers kasual minimalis dengan sol empuk untuk kenyamanan seharian." },
-      { id: "NMR-005", sku: "NMR-005", name: "BLAHACAIERF", color: "WHITE - BLACK SILVER", category: "WANITA", stock: 10, price: 0, status: "TERSEDIA", image: "", description: "Sepatu BLAHACAIERF varian warna WHITE - BLACK SILVER (Wanita). Aksen metalik modern dengan tampilan sporty dan trendi." },
-      { id: "NMR-006", sku: "NMR-006", name: "BOOTS HIGH BLACK", color: "BLACK", category: "PRIA", stock: 10, price: 0, status: "TERSEDIA", image: "", description: "Sepatu BOOTS HIGH BLACK varian warna BLACK (Pria). Potongan tinggi gagah dengan outsole anti-slip untuk gaya maskulin." },
-      { id: "NMR-007", sku: "NMR-007", name: "BOOTS HIGH BROWN", color: "BROWN", category: "PRIA", stock: 120, price: 0, status: "TERSEDIA", image: "", description: "Sepatu BOOTS HIGH BROWN varian warna BROWN (Pria). Material kokoh bernuansa coklat klasik yang tangguh untuk harian maupun touring." },
-      { id: "NMR-008", sku: "NMR-008", name: "EP CASUAL", color: "WHITE", category: "WANITA", stock: 10, price: 0, status: "TERSEDIA", image: "", description: "Sepatu EP CASUAL varian warna WHITE (Wanita). Desain bersih dan ringan untuk kuliah, kerja santai, maupun jalan-jalan." },
-      { id: "NMR-009", sku: "NMR-009", name: "GA CASUAL", color: "WHITE", category: "WANITA", stock: 9, price: 0, status: "TERSEDIA", image: "", description: "Sepatu GA CASUAL varian warna WHITE (Wanita). Nyaman dipakai harian dengan bantalan insole lembut dari EULOGIA FOOTWEAR." },
-      { id: "NMR-010", sku: "NMR-010", name: "K - 20 BROWN SLIP ON", color: "BROWN", category: "PRIA", stock: 4, price: 0, status: "MENIPIS", image: "", description: "Sepatu K - 20 BROWN SLIP ON varian warna BROWN (Pria). Praktis tanpa tali dengan tampilan rapi untuk acara semi-formal maupun santai." },
-      { id: "NMR-011", sku: "NMR-011", name: "KSC303", color: "WHITE", category: "PRIA", stock: 10, price: 0, status: "TERSEDIA", image: "", description: "Sepatu KSC303 varian warna WHITE (Pria). Sneakers putih klasik serbaguna dengan konstruksi jahitan rapi dan sol fleksibel." },
-      { id: "NMR-012", sku: "NMR-012", name: "LIGHT BLUE OUTXSIDE", color: "TOSCA WHITE", category: "PRIA", stock: 5, price: 0, status: "MENIPIS", image: "", description: "Sepatu LIGHT BLUE OUTXSIDE varian warna TOSCA WHITE (Pria). Perpaduan warna segar dan sporty yang mencuri perhatian." },
-      { id: "NMR-013", sku: "NMR-013", name: "LOEE REACH LOW WR", color: "WHITE - RED", category: "WANITA", stock: 18, price: 0, status: "TERSEDIA", image: "", description: "Sepatu LOEE REACH LOW WR varian warna WHITE - RED (Wanita). Gaya retro low-top ikonik dengan detail merah kontras." },
-      { id: "NMR-014", sku: "NMR-014", name: "LOEE REACH STAR BW", color: "BLUE - WHITE", category: "WANITA", stock: 8, price: 0, status: "TERSEDIA", image: "", description: "Sepatu LOEE REACH STAR BW varian warna BLUE - WHITE (Wanita). Detail aksen bintang klasik dengan kenyamanan pijakan maksimal." },
-      { id: "NMR-015", sku: "NMR-015", name: "LOEE REACH STAR WB", color: "WHITE - BLACK STAR", category: "WANITA", stock: 9, price: 0, status: "TERSEDIA", image: "", description: "Sepatu LOEE REACH STAR WB varian warna WHITE - BLACK STAR (Wanita). Monokrom trendi yang cocok untuk segala suasana." },
-      { id: "NMR-016", sku: "NMR-016", name: "LOEE REACH STAR", color: "WHITE - RED STAR", category: "WANITA", stock: 1, price: 0, status: "MENIPIS", image: "", description: "Sepatu LOEE REACH STAR varian warna WHITE - RED STAR (Wanita). Stok terbatas dengan detail bintang merah yang stylish." },
-      { id: "NMR-017", sku: "NMR-017", name: "MOMO SNEAKERS", color: "BLACK", category: "PRIA", stock: 7, price: 0, status: "TERSEDIA", image: "", description: "Sepatu MOMO SNEAKERS varian warna BLACK (Pria). Tampilan full-black elegan yang tahan kotor dan nyaman dipakai seharian." },
-      { id: "NMR-018", sku: "NMR-018", name: "OUXING CASUAL", color: "WHITE", category: "WANITA", stock: 8, price: 0, status: "TERSEDIA", image: "", description: "Sepatu OUXING CASUAL varian warna WHITE (Wanita). Desain modern ringan dengan material pilihan dari EULOGIA FOOTWEAR." },
-      { id: "NMR-019", sku: "NMR-019", name: "OXFORD CASUAL", color: "BLACK - KULIT", category: "PRIA", stock: 6, price: 0, status: "TERSEDIA", image: "", description: "Sepatu OXFORD CASUAL varian warna BLACK - KULIT (Pria). Nuansa kulit klasik yang rapi untuk kerja kantor maupun acara formal kasual." },
-      { id: "NMR-020", sku: "NMR-020", name: "RUNNING OUTDOOR", color: "BROWN", category: "PRIA", stock: 8, price: 0, status: "TERSEDIA", image: "", description: "Sepatu RUNNING OUTDOOR varian warna BROWN (Pria). Dirancang dengan grip kuat untuk lari ringan dan aktivitas luar ruangan." },
-      { id: "NMR-021", sku: "NMR-021", name: "SALOMON XA PRO", color: "WHITE - BLACK", category: "WANITA", stock: 6, price: 0, status: "TERSEDIA", image: "", description: "Sepatu SALOMON XA PRO varian warna WHITE - BLACK (Wanita). Siluet trail-running modern yang stabil dan tangguh." },
-      { id: "NMR-022", sku: "NMR-022", name: "SASTBY RUNNER", color: "GREY - BROWN", category: "PRIA", stock: 7, price: 0, status: "TERSEDIA", image: "", description: "Sepatu SASTBY RUNNER varian warna GREY - BROWN (Pria). Kombinasi warna earthy yang maskulin dengan bantalan empuk." },
-      { id: "NMR-023", sku: "NMR-023", name: "SKATE GREATSLIDES", color: "WHITE GREY BLACK", category: "WANITA", stock: 9, price: 0, status: "TERSEDIA", image: "", description: "Sepatu SKATE GREATSLIDES varian warna WHITE GREY BLACK (Wanita). Siluet skate chunky yang trendi dan kokoh." },
-      { id: "NMR-024", sku: "NMR-024", name: "SPORT QUENZO CB", color: "CREAM - BROWN", category: "WANITA", stock: 5, price: 0, status: "MENIPIS", image: "", description: "Sepatu SPORT QUENZO CB varian warna CREAM - BROWN (Wanita). Palet warna hangat kekinian yang ringan dan empuk." },
-      { id: "NMR-025", sku: "NMR-025", name: "SPORT QUENZO WB", color: "WHITE - BLUE", category: "WANITA", stock: 9, price: 0, status: "TERSEDIA", image: "", description: "Sepatu SPORT QUENZO WB varian warna WHITE - BLUE (Wanita). Sneakers sporty dengan sentuhan biru cerah yang energik." },
-      { id: "NMR-026", sku: "NMR-026", name: "SYSNEA SNEAKERS", color: "WHITE CREAM", category: "WANITA", stock: 6, price: 0, status: "TERSEDIA", image: "", description: "Sepatu SYSNEA SNEAKERS varian warna WHITE CREAM (Wanita). Gaya aesthetic minimalis dengan kenyamanan pijakan harian." },
-      { id: "NMR-027", sku: "NMR-027", name: "TAIUHO WHITE", color: "WHITE", category: "WANITA", stock: 10, price: 0, status: "TERSEDIA", image: "", description: "Sepatu TAIUHO WHITE varian warna WHITE (Wanita). Sneakers putih bersih dengan potongan ramping yang mempermanis langkah." },
-      { id: "NMR-028", sku: "NMR-028", name: "TAIUHO BLUE", color: "WHITE BLUE", category: "WANITA", stock: 8, price: 0, status: "TERSEDIA", image: "", description: "Sepatu TAIUHO BLUE varian warna WHITE BLUE (Wanita). Perpaduan putih dan biru lembut untuk tampilan kasual segar." },
-      { id: "NMR-029", sku: "NMR-029", name: "TIMBERLAN MEN SIX", color: "BROWN BOOTS", category: "PRIA", stock: 6, price: 0, status: "TERSEDIA", image: "", description: "Sepatu TIMBERLAN MEN SIX varian warna BROWN BOOTS (Pria). Boots 6-inch ikonik berdaya tahan tinggi untuk tampilan gagah." },
-      { id: "NMR-030", sku: "NMR-030", name: "VIRTUS KINGSMAN", color: "BROWN SLIP", category: "PRIA", stock: 7, price: 0, status: "TERSEDIA", image: "", description: "Sepatu VIRTUS KINGSMAN varian warna BROWN SLIP (Pria). Desain slip-on elegan yang nyaman untuk bekerja maupun bepergian." },
-      { id: "NMR-031", sku: "NMR-031", name: "Y2K RETRO SNEAKERS", color: "GREEN", category: "WANITA", stock: 10, price: 0, status: "TERSEDIA", image: "", description: "Sepatu Y2K RETRO SNEAKERS varian warna GREEN (Wanita). Nuansa retro era 2000-an dengan warna hijau statement." },
-      { id: "NMR-032", sku: "NMR-032", name: "YEEZY SAGE", color: "NEON GREEN", category: "WANITA", stock: 10, price: 0, status: "TERSEDIA", image: "", description: "Sepatu YEEZY SAGE varian warna NEON GREEN (Wanita). Upper rajut lentur yang mengikuti bentuk kaki dengan sol super ringan." },
-      { id: "NMR-033", sku: "NMR-033", name: "ZAPATILLAS", color: "BLUE - NEON - BLACK", category: "PRIA", stock: 8, price: 0, status: "TERSEDIA", image: "", description: "Sepatu ZAPATILLAS varian warna BLUE - NEON - BLACK (Pria). Desain dinamis beraksen neon untuk gaya sporty maksimal." },
-      { id: "NMR-034", sku: "NMR-034", name: "ZEODDA TOKYO BW LOW", color: "BLACK - ASVX", category: "WANITA", stock: 12, price: 0, status: "TERSEDIA", image: "", description: "Sepatu ZEODDA TOKYO BW LOW varian warna BLACK - ASVX (Wanita). Sneakers rendah berdesain modern dengan kenyamanan ekstra." },
-      { id: "NMR-035", sku: "NMR-035", name: "ZEODDA TOKYO", color: "BLACK - WHITE", category: "WANITA", stock: 9, price: 0, status: "TERSEDIA", image: "", description: "Sepatu ZEODDA TOKYO varian warna BLACK - WHITE (Wanita). Perpaduan monokrom klasik yang praktis untuk aktivitas padat." },
-      { id: "NMR-036", sku: "NMR-036", name: "ZEODDA TOKYO HIGH WHITE", color: "WHITE - ASVX", category: "WANITA", stock: 12, price: 0, status: "TERSEDIA", image: "", description: "Sepatu ZEODDA TOKYO HIGH WHITE varian warna WHITE - ASVX (Wanita). Potongan high-top putih bersih yang modis dan suportif." }
+      { id: "NMR-001", sku: "NMR-001", name: "ABU SPORT", color: "WHITE - GREY", category: "PRIA", stock: 7, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu ABU SPORT varian warna WHITE - GREY (Pria). Ringan, breathable, dan nyaman untuk aktivitas olahraga maupun harian." },
+      { id: "NMR-002", sku: "NMR-002", name: "ALEXANDERS MC QUEEN", color: "WHITE", category: "WANITA", stock: 9, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu ALEXANDERS MC QUEEN varian warna WHITE (Wanita). Siluet platform modern elegan yang mudah dipadukan dengan berbagai outfit." },
+      { id: "NMR-003", sku: "NMR-003", name: "AUTUM INS KOREAN", color: "ORANGE - GREEN", category: "WANITA", stock: 10, price: 230000, status: "TERSEDIA", image: "", description: "Sepatu AUTUM INS KOREAN varian warna ORANGE - GREEN (Wanita). Desain Korean street style kekinian dengan kombinasi warna cerah." },
+      { id: "NMR-004", sku: "NMR-004", name: "BEEYOO", color: "WHITE", category: "WANITA", stock: 10, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu BEEYOO varian warna WHITE (Wanita). Sneakers kasual minimalis dengan sol empuk untuk kenyamanan seharian." },
+      { id: "NMR-005", sku: "NMR-005", name: "BLAHACAIERF", color: "WHITE - BLACK SILVER", category: "WANITA", stock: 10, price: 235000, status: "TERSEDIA", image: "", description: "Sepatu BLAHACAIERF varian warna WHITE - BLACK SILVER (Wanita). Aksen metalik modern dengan tampilan sporty dan trendi." },
+      { id: "NMR-006", sku: "NMR-006", name: "BOOTS HIGH BLACK", color: "BLACK", category: "PRIA", stock: 10, price: 215000, status: "TERSEDIA", image: "", description: "Sepatu BOOTS HIGH BLACK varian warna BLACK (Pria). Potongan tinggi gagah dengan outsole anti-slip untuk gaya maskulin." },
+      { id: "NMR-007", sku: "NMR-007", name: "BOOTS HIGH BROWN", color: "BROWN", category: "PRIA", stock: 120, price: 215000, status: "TERSEDIA", image: "", description: "Sepatu BOOTS HIGH BROWN varian warna BROWN (Pria). Material kokoh bernuansa coklat klasik yang tangguh untuk harian maupun touring." },
+      { id: "NMR-008", sku: "NMR-008", name: "EP CASUAL", color: "WHITE", category: "WANITA", stock: 10, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu EP CASUAL varian warna WHITE (Wanita). Desain bersih dan ringan untuk kuliah, kerja santai, maupun jalan-jalan." },
+      { id: "NMR-009", sku: "NMR-009", name: "GA CASUAL", color: "WHITE", category: "WANITA", stock: 9, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu GA CASUAL varian warna WHITE (Wanita). Nyaman dipakai harian dengan bantalan insole lembut dari EULOGIA FOOTWEAR." },
+      { id: "NMR-010", sku: "NMR-010", name: "K - 20 BROWN SLIP ON", color: "BROWN", category: "PRIA", stock: 4, price: 200000, status: "MENIPIS", image: "", description: "Sepatu K - 20 BROWN SLIP ON varian warna BROWN (Pria). Praktis tanpa tali dengan tampilan rapi untuk acara semi-formal maupun santai." },
+      { id: "NMR-011", sku: "NMR-011", name: "KSC303", color: "WHITE", category: "PRIA", stock: 10, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu KSC303 varian warna WHITE (Pria). Sneakers putih klasik serbaguna dengan konstruksi jahitan rapi dan sol fleksibel." },
+      { id: "NMR-012", sku: "NMR-012", name: "LIGHT BLUE OUTXSIDE", color: "TOSCA WHITE", category: "PRIA", stock: 5, price: 200000, status: "MENIPIS", image: "", description: "Sepatu LIGHT BLUE OUTXSIDE varian warna TOSCA WHITE (Pria). Perpaduan warna segar dan sporty yang mencuri perhatian." },
+      { id: "NMR-013", sku: "NMR-013", name: "LOEE REACH LOW WR", color: "WHITE - RED", category: "WANITA", stock: 18, price: 210000, status: "TERSEDIA", image: "", description: "Sepatu LOEE REACH LOW WR varian warna WHITE - RED (Wanita). Gaya retro low-top ikonik dengan detail merah kontras." },
+      { id: "NMR-014", sku: "NMR-014", name: "LOEE REACH STAR BW", color: "BLUE - WHITE", category: "WANITA", stock: 8, price: 220000, status: "TERSEDIA", image: "", description: "Sepatu LOEE REACH STAR BW varian warna BLUE - WHITE (Wanita). Detail aksen bintang klasik dengan kenyamanan pijakan maksimal." },
+      { id: "NMR-015", sku: "NMR-015", name: "LOEE REACH STAR WB", color: "WHITE - BLACK STAR", category: "WANITA", stock: 9, price: 220000, status: "TERSEDIA", image: "", description: "Sepatu LOEE REACH STAR WB varian warna WHITE - BLACK STAR (Wanita). Monokrom trendi yang cocok untuk segala suasana." },
+      { id: "NMR-016", sku: "NMR-016", name: "LOEE REACH STAR", color: "WHITE - RED STAR", category: "WANITA", stock: 1, price: 210000, status: "MENIPIS", image: "", description: "Sepatu LOEE REACH STAR varian warna WHITE - RED STAR (Wanita). Stok terbatas dengan detail bintang merah yang stylish." },
+      { id: "NMR-017", sku: "NMR-017", name: "MOMO SNEAKERS", color: "BLACK", category: "PRIA", stock: 7, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu MOMO SNEAKERS varian warna BLACK (Pria). Tampilan full-black elegan yang tahan kotor dan nyaman dipakai seharian." },
+      { id: "NMR-018", sku: "NMR-018", name: "OUXING CASUAL", color: "WHITE", category: "WANITA", stock: 8, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu OUXING CASUAL varian warna WHITE (Wanita). Desain modern ringan dengan material pilihan dari EULOGIA FOOTWEAR." },
+      { id: "NMR-019", sku: "NMR-019", name: "OXFORD CASUAL", color: "BLACK - KULIT", category: "PRIA", stock: 6, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu OXFORD CASUAL varian warna BLACK - KULIT (Pria). Nuansa kulit klasik yang rapi untuk kerja kantor maupun acara formal kasual." },
+      { id: "NMR-020", sku: "NMR-020", name: "RUNNING OUTDOOR", color: "BROWN", category: "PRIA", stock: 8, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu RUNNING OUTDOOR varian warna BROWN (Pria). Dirancang dengan grip kuat untuk lari ringan dan aktivitas luar ruangan." },
+      { id: "NMR-021", sku: "NMR-021", name: "SALOMON XA PRO", color: "WHITE - BLACK", category: "WANITA", stock: 6, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu SALOMON XA PRO varian warna WHITE - BLACK (Wanita). Siluet trail-running modern yang stabil dan tangguh." },
+      { id: "NMR-022", sku: "NMR-022", name: "SASTBY RUNNER", color: "GREY - BROWN", category: "PRIA", stock: 7, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu SASTBY RUNNER varian warna GREY - BROWN (Pria). Kombinasi warna earthy yang maskulin dengan bantalan empuk." },
+      { id: "NMR-023", sku: "NMR-023", name: "SKATE GREATSLIDES", color: "WHITE GREY BLACK", category: "WANITA", stock: 9, price: 230000, status: "TERSEDIA", image: "", description: "Sepatu SKATE GREATSLIDES varian warna WHITE GREY BLACK (Wanita). Siluet skate chunky yang trendi dan kokoh." },
+      { id: "NMR-024", sku: "NMR-024", name: "SPORT QUENZO CB", color: "CREAM - BROWN", category: "WANITA", stock: 5, price: 220000, status: "MENIPIS", image: "", description: "Sepatu SPORT QUENZO CB varian warna CREAM - BROWN (Wanita). Palet warna hangat kekinian yang ringan dan empuk." },
+      { id: "NMR-025", sku: "NMR-025", name: "SPORT QUENZO WB", color: "WHITE - BLUE", category: "WANITA", stock: 9, price: 220000, status: "TERSEDIA", image: "", description: "Sepatu SPORT QUENZO WB varian warna WHITE - BLUE (Wanita). Sneakers sporty dengan sentuhan biru cerah yang energik." },
+      { id: "NMR-026", sku: "NMR-026", name: "SYSNEA SNEAKERS", color: "WHITE CREAM", category: "WANITA", stock: 6, price: 210000, status: "TERSEDIA", image: "", description: "Sepatu SYSNEA SNEAKERS varian warna WHITE CREAM (Wanita). Gaya aesthetic minimalis dengan kenyamanan pijakan harian." },
+      { id: "NMR-027", sku: "NMR-027", name: "TAIUHO WHITE", color: "WHITE", category: "WANITA", stock: 10, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu TAIUHO WHITE varian warna WHITE (Wanita). Sneakers putih bersih dengan potongan ramping yang mempermanis langkah." },
+      { id: "NMR-028", sku: "NMR-028", name: "TAIUHO BLUE", color: "WHITE BLUE", category: "WANITA", stock: 8, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu TAIUHO BLUE varian warna WHITE BLUE (Wanita). Perpaduan putih dan biru lembut untuk tampilan kasual segar." },
+      { id: "NMR-029", sku: "NMR-029", name: "TIMBERLAN MEN SIX", color: "BROWN BOOTS", category: "PRIA", stock: 6, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu TIMBERLAN MEN SIX varian warna BROWN BOOTS (Pria). Boots 6-inch ikonik berdaya tahan tinggi untuk tampilan gagah." },
+      { id: "NMR-030", sku: "NMR-030", name: "VIRTUS KINGSMAN", color: "BROWN SLIP", category: "PRIA", stock: 7, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu VIRTUS KINGSMAN varian warna BROWN SLIP (Pria). Desain slip-on elegan yang nyaman untuk bekerja maupun bepergian." },
+      { id: "NMR-031", sku: "NMR-031", name: "Y2K RETRO SNEAKERS", color: "GREEN", category: "WANITA", stock: 10, price: 210000, status: "TERSEDIA", image: "", description: "Sepatu Y2K RETRO SNEAKERS varian warna GREEN (Wanita). Nuansa retro era 2000-an dengan warna hijau statement." },
+      { id: "NMR-032", sku: "NMR-032", name: "YEEZY SAGE", color: "NEON GREEN", category: "WANITA", stock: 10, price: 210000, status: "TERSEDIA", image: "", description: "Sepatu YEEZY SAGE varian warna NEON GREEN (Wanita). Upper rajut lentur yang mengikuti bentuk kaki dengan sol super ringan." },
+      { id: "NMR-033", sku: "NMR-033", name: "ZAPATILLAS", color: "BLUE - NEON - BLACK", category: "PRIA", stock: 8, price: 200000, status: "TERSEDIA", image: "", description: "Sepatu ZAPATILLAS varian warna BLUE - NEON - BLACK (Pria). Desain dinamis beraksen neon untuk gaya sporty maksimal." },
+      { id: "NMR-034", sku: "NMR-034", name: "ZEODDA TOKYO BW LOW", color: "BLACK - ASVX", category: "WANITA", stock: 12, price: 210000, status: "TERSEDIA", image: "", description: "Sepatu ZEODDA TOKYO BW LOW varian warna BLACK - ASVX (Wanita). Sneakers rendah berdesain modern dengan kenyamanan ekstra." },
+      { id: "NMR-035", sku: "NMR-035", name: "ZEODDA TOKYO", color: "BLACK - WHITE", category: "WANITA", stock: 9, price: 210000, status: "TERSEDIA", image: "", description: "Sepatu ZEODDA TOKYO varian warna BLACK - WHITE (Wanita). Perpaduan monokrom klasik yang praktis untuk aktivitas padat." },
+      { id: "NMR-036", sku: "NMR-036", name: "ZEODDA TOKYO HIGH WHITE", color: "WHITE - ASVX", category: "WANITA", stock: 12, price: 220000, status: "TERSEDIA", image: "", description: "Sepatu ZEODDA TOKYO HIGH WHITE varian warna WHITE - ASVX (Wanita). Potongan high-top putih bersih yang modis dan suportif." }
     ];
 
     // 2. APPLICATION STATE
@@ -1973,7 +1973,7 @@
           if (user) {
             setAdminMode(true, user.email || '');
             try {
-              const existingSnap = await state.db.collection('eulogia_products').limit(1).get();
+              const existingSnap = await state.db.collection('eulogia_products').get();
               if (existingSnap.empty && state.products.length > 0) {
                 const batch = state.db.batch();
                 state.products.forEach(p => {
@@ -1981,6 +1981,21 @@
                   batch.set(ref, p);
                 });
                 await batch.commit();
+              } else if (!existingSnap.empty) {
+                const pricePatchBatch = state.db.batch();
+                let patchCount = 0;
+                existingSnap.forEach(doc => {
+                  const data = doc.data() || {};
+                  const skuKey = data.sku || doc.id;
+                  const defaultMatch = INITIAL_PRODUCTS.find(item => item.sku === skuKey);
+                  if ((!data.price || Number(data.price) <= 0) && defaultMatch && Number(defaultMatch.price) > 0) {
+                    pricePatchBatch.set(doc.ref, { price: Number(defaultMatch.price) }, { merge: true });
+                    patchCount++;
+                  }
+                });
+                if (patchCount > 0) {
+                  await pricePatchBatch.commit();
+                }
               }
             } catch (seedErr) {
               console.warn('Auto-seed Firestore saat login admin:', seedErr);
@@ -2004,7 +2019,15 @@
           if (!snapshot.metadata.fromCache) updateDbModeBadge(true);
           if (!snapshot.empty) {
             const cloudList = [];
-            snapshot.forEach(doc => cloudList.push(normalizeProductImages({ id: doc.id, ...doc.data() })));
+            snapshot.forEach(doc => {
+              const rawData = doc.data() || {};
+              const skuKey = rawData.sku || doc.id;
+              const defaultMatch = INITIAL_PRODUCTS.find(item => item.sku === skuKey);
+              const resolvedPrice = (Number(rawData.price) > 0)
+                ? Number(rawData.price)
+                : (defaultMatch ? Number(defaultMatch.price) || 0 : 0);
+              cloudList.push(normalizeProductImages({ id: doc.id, ...rawData, price: resolvedPrice }));
+            });
             state.products = cloudList;
             saveProductsLocal();
             applyFilters();
